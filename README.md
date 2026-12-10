@@ -2,4 +2,4 @@
 ## Live Demo
 
 Try my AI Chatbot here:
-PASTE_YOUR_STREAMLIT_WEBSITE_LINK_HERE
+https://my-ai-chatbot-6hghkqufp7sahmvp7nzpjc.streamlit.app/
