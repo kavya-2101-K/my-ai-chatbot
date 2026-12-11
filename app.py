@@ -125,7 +125,8 @@ if question:
             contents=contents,
             config=types.GenerateContentConfig(
                 system_instruction=instruction,
-                max_output_tokens=500
+                max_output_tokens=500,
+                tools=[calculator]
             )
         )
 
