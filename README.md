@@ -47,5 +47,44 @@ https://github.com/kavya-2101-K/my-ai-chatbot
 Project Type
 
 Generative AI Capstone Project
+## System Architecture
+
+``` text
+             USER
+               |
+               v
+       STREAMLIT WEB APP
+               |
+       -------------------
+       |                 |
+       v                 v
+   PDF UPLOAD        CHAT INPUT
+       |                 |
+       v                 v
+   PDF TEXT          GEMINI API
+   EXTRACTION            |
+       |                 |
+       v                 v
+      RAG            AI RESPONSE
+       |                 |
+       -------------------
+               |
+               v
+        CALCULATOR TOOL
+               |
+               v
+         FINAL RESPONSE
+```
+
+## Project Outcome
+
+Successfully developed a web-based Generative AI chatbot with PDF question answering and calculator functionality.
+
+## Future Improvements
+
+- Conversation memory
+- More AI tools
+- Improved document retrieval
+- Advanced AI agent capabilities
 
 
