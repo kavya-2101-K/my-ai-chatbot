@@ -131,7 +131,7 @@ if question:
             )
         )
 
-        answer = response.text
+        answer = response.text or "I couldn't generate an answer. Please try again."
 
         st.session_state.messages.append({
             "role": "assistant",
