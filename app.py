@@ -5,7 +5,8 @@ import ast
 import operator
 
 # Safe Calculator Tool
-def calculator(expression):
+def calculator(expression: str) -> str:
+    """Calculate a basic arithmetic expression."""
     operations = {
         ast.Add: operator.add,
         ast.Sub: operator.sub,
