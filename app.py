@@ -1,6 +1,34 @@
 
 import streamlit as st
 import os
+import ast
+import operator
+
+# Safe Calculator Tool
+def calculator(expression):
+    operations = {
+        ast.Add: operator.add,
+        ast.Sub: operator.sub,
+        ast.Mult: operator.mul,
+        ast.Div: operator.truediv,
+    }
+
+    try:
+        def calculate(node):
+            if isinstance(node, ast.Expression):
+                return calculate(node.body)
+            if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+                return node.value
+            if isinstance(node, ast.BinOp) and type(node.op) in operations:
+                return operations[type(node.op)](
+                    calculate(node.left),
+                    calculate(node.right)
+                )
+            raise ValueError("Invalid calculation")
+
+        return calculate(ast.parse(expression, mode="eval"))
+    except Exception:
+        return "Invalid calculation"
 from google import genai
 from google.genai import types
 
