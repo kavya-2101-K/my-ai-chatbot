@@ -8,6 +8,27 @@ st.set_page_config(page_title="My AI Chatbot", page_icon="🤖")
 
 st.title("🤖 My AI Chatbot")
 st.write("Ask me anything!")
+# PDF Upload
+st.sidebar.subheader("Upload PDF")
+
+uploaded_file = st.sidebar.file_uploader(
+    "Choose a PDF file",
+    type=["pdf"]
+)
+
+pdf_text = ""
+
+if uploaded_file:
+    from pypdf import PdfReader
+
+    reader = PdfReader(uploaded_file)
+
+    for page in reader.pages:
+        text = page.extract_text()
+        if text:
+            pdf_text += text + "\n"
+
+    st.sidebar.success("PDF uploaded successfully!")
 
 # Get API key securely
 api_key = os.getenv("GOOGLE_API_KEY")
@@ -63,6 +84,13 @@ if question:
             }
             for m in st.session_state.messages
         ]
+        # Add PDF context to Gemini
+        if pdf_text:
+            contents[-1]["parts"][0]["text"] += (
+                "\n\nAnswer using this PDF content. "
+                "If the answer is not in the PDF, say so."
+                "\n\nPDF Content:\n" + pdf_text
+            )
 
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
